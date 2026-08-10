@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KopiKita - Kedai Kopi Artisan</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Bootstrap Navbar Component -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-cup-hot-fill fs-4"></i> KopiKita
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-lg-2">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Beranda &amp; Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="order.html">Hitung &amp; Pesan</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="hero-section text-center">
+        <div class="container py-4">
+            <h1 class="display-4 fw-bold mb-3">Nikmati Cita Rasa Kopi Asli Nusantara</h1>
+            <p class="lead mb-4">Dipetik dari biji pilihan dan diseduh dengan sepenuh hati oleh barista berpengalaman.</p>
+            <a href="order.html" class="btn btn-warning btn-lg fw-bold px-4 rounded-pill">Pesan Sekarang <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </header>
+
+    <!-- Menu Section (Bootstrap Cards Component) -->
+    <section class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Pilihan Menu Favorit</h2>
+            <p class="text-muted">Pilih seduhan kopi favorit Anda hari ini</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Card 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-menu h-100 p-3">
+                    <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80" class="card-img-top rounded-3" alt="Espresso" style="height: 200px; object-fit: cover;">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title fw-bold mb-0">Espresso Single</h5>
+                            <span class="badge-harga">Rp 18.000</span>
+                        </div>
+                        <p class="card-text text-muted small flex-grow-1">Ekstrak biji kopi murni dengan rasa pekat dan aroma yang kuat.</p>
+                        <button class="btn btn-outline-dark btn-sm w-100 mt-2" onclick="tampilkanDetailModal('Espresso Single', 18000, 'Seduhan murni 30ml ekstrak kopi Arabika kualitas tinggi.')">Lihat Detail</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-menu h-100 p-3">
+                    <img src="https://images.unsplash.com/photo-1551033406-611cf9a28f67?auto=format&fit=crop&w=600&q=80" class="card-img-top rounded-3" alt="Americano" style="height: 200px; object-fit: cover;">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title fw-bold mb-0">Iced Americano</h5>
+                            <span class="badge-harga">Rp 22.000</span>
+                        </div>
+                        <p class="card-text text-muted small flex-grow-1">Perpaduan espresso pekat dengan air dingin yang menyegarkan hari Anda.</p>
+                        <button class="btn btn-outline-dark btn-sm w-100 mt-2" onclick="tampilkanDetailModal('Iced Americano', 22000, 'Espresso yang dilarutkan dengan air dingin segar dan es batu.')">Lihat Detail</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-menu h-100 p-3">
+                    <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=600&q=80" class="card-img-top rounded-3" alt="Caffe Latte" style="height: 200px; object-fit: cover;">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title fw-bold mb-0">Caffe Latte</h5>
+                            <span class="badge-harga">Rp 28.000</span>
+                        </div>
+                        <p class="card-text text-muted small flex-grow-1">Kombinasi harmonis espresso hangat dengan susu creamy yang lembut.</p>
+                        <button class="btn btn-outline-dark btn-sm w-100 mt-2" onclick="tampilkanDetailModal('Caffe Latte', 28000, 'Kopi espresso dengan steamed milk berbusa halus di atasnya.')">Lihat Detail</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-menu h-100 p-3">
+                    <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80" class="card-img-top rounded-3" alt="Cappuccino" style="height: 200px; object-fit: cover;">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title fw-bold mb-0">Cappuccino</h5>
+                            <span class="badge-harga">Rp 28.000</span>
+                        </div>
+                        <p class="card-text text-muted small flex-grow-1">Seduhan klasik dengan lapisan foam tebal dan taburan bubuk cokelat.</p>
+                        <button class="btn btn-outline-dark btn-sm w-100 mt-2" onclick="tampilkanDetailModal('Cappuccino', 28000, 'Espresso, susu cair, dan foam susu tebal berbanding seimbang.')">Lihat Detail</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-menu h-100 p-3">
+                    <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80" class="card-img-top rounded-3" alt="Cold Brew" style="height: 200px; object-fit: cover;">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title fw-bold mb-0">Cold Brew Nitro</h5>
+                            <span class="badge-harga">Rp 30.000</span>
+                        </div>
+                        <p class="card-text text-muted small flex-grow-1">Kopi peram dingin 12 jam dengan hasil akhir yang sangat halus tanpa asam berlebih.</p>
+                        <button class="btn btn-outline-dark btn-sm w-100 mt-2" onclick="tampilkanDetailModal('Cold Brew Nitro', 30000, 'Seduhan dingin peram 12 jam dengan cita rasa fruity alami.')">Lihat Detail</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Carousel Component (Testimoni) -->
+    <section class="bg-white py-5 border-top border-bottom">
+        <div class="container">
+            <h3 class="text-center fw-bold mb-4">Kata Pelanggan</h3>
+            <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner text-center">
+                    <div class="carousel-item active">
+                        <p class="lead italic text-muted mb-2">"Kopinya mantap, rasanya konsisten dan tempatnya sangat nyaman!"</p>
+                        <h6 class="fw-bold">- Andi, Mahasiswa</h6>
+                    </div>
+                    <div class="carousel-item">
+                        <p class="lead italic text-muted mb-2">"Caffe Latte paling enak di kota ini. Pelayanannya sangat cepat."</p>
+                        <h6 class="fw-bold">- Maya, Pekerja Seni</h6>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Modal Component -->
+    <div class="modal fade" id="detailMenuModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="modalNamaKopi">Detail Kopi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted" id="modalDeskripsiKopi"></p>
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                        <span class="text-muted">Harga:</span>
+                        <h5 class="fw-bold text-danger mb-0" id="modalHargaKopi">Rp 0</h5>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Tutup</button>
+                    <a href="order.html" class="btn btn-warning btn-sm fw-bold">Pesan Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="mb-1">&copy; 2026 KopiKita - Tugas Praktikum Pengembangan Web (Week 9).</p>
+            <small><a href="index.html">Beranda</a> | <a href="order.html">Kalkulator Pesanan</a></small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
